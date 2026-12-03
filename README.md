@@ -81,3 +81,22 @@ Compile using GCC:
 ```bash
     gcc main.c -o hims
     ./hims            (on Windows: hims.exe)
+
+## 🧭 Code Overview
+
+A console hospital management system in C. Data is saved to text files, and there are three roles.
+
+* **Patients** register, log in, find doctors, book, reschedule or cancel appointments, pay, rate doctors, and join a waiting list.
+* **Doctors** register (an admin must approve them), set their days, hours and fees, and manage their appointments.
+* **Admin** verifies doctors and payments, manages specialties, and views statistics and reports.
+
+| File | What it does |
+|---|---|
+| `main.c` | Main menu and patient dashboard |
+| `HIMS.h` | Data structures and limits |
+| `common.c` | Input helpers, dates, reading and writing the text files |
+| `appointments.c`, `payment.c`, `waitlist.c` | Booking, payment and the waiting list |
+| `patient.c`, `doctor.c`, `admin.c` | Code for each role |
+| `reviews.c`, `receipt.c`, `records.c`, `notifications.c` | Ratings, receipts, records and notifications |
+| `stats.c`, `reports.c` | Statistics and reports |
+| `doctors.txt`, `categories.txt` | Sample data |
