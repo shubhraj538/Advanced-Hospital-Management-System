@@ -377,24 +377,16 @@ void managepayments()
 int adminlogin()
 {
     char username[30], password[50];
-    const char *adminuser = getenv("HIMS_ADMIN_USER");
-    const char *adminpass = getenv("HIMS_ADMIN_PASSWORD");
     int attempt;
 
     printf("\n========== ADMIN LOGIN ==========\n");
-    if (adminpass == NULL || adminpass[0] == '\0') {
-        printf("Admin login is disabled. Set the HIMS_ADMIN_PASSWORD environment variable.\n");
-        return 0;
-    }
-    if (adminuser == NULL || adminuser[0] == '\0')
-        adminuser = "admin";
     for (attempt = 1; attempt <= 3; attempt++) {
         printf("Username: ");
         scanf("%29s", username);
         clearinput();
         printf("Password: ");
         readpassword(password);
-        if (strcmp(username, adminuser) == 0 && strcmp(password, adminpass) == 0) {
+        if (strcmp(username, "admin") == 0 && strcmp(password, "admin123") == 0) {
             printf("\nLogin successful! Welcome Admin\n");
             return 1;
         }

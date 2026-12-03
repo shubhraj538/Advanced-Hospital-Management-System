@@ -185,9 +185,24 @@ void searchbyname()
         printf("No doctor found.\n");
 }
 
+void showmatches(int keep[], char none[])
+{
+    int i, found = 0;
+
+    printheading();
+    for (i = 0; i < doctorcount; i++) {
+        if (keep[i]) {
+            printdoctor(i);
+            found++;
+        }
+    }
+    if (found == 0)
+        printf("%s\n", none);
+}
+
 void filterbyspecialization()
 {
-    int i, choice, found = 0;
+    int i, choice, keep[MAXDOCTORS];
 
     if (categorycount == 0) {
         printf("No specializations are available yet.\n");
@@ -196,21 +211,15 @@ void filterbyspecialization()
     for (i = 0; i < categorycount; i++)
         printf("%d. %s\n", i + 1, categories[i]);
     choice = getrange("Choose: ", 1, categorycount);
-    printheading();
-    for (i = 0; i < doctorcount; i++) {
-        if (strcmp(doctors[i].specialization, categories[choice - 1]) == 0) {
-            printdoctor(i);
-            found++;
-        }
-    }
-    if (found == 0)
-        printf("No doctor found.\n");
+    for (i = 0; i < doctorcount; i++)
+        keep[i] = strcmp(doctors[i].specialization, categories[choice - 1]) == 0;
+    showmatches(keep, "No doctor found.");
 }
 
 void filterbyrating()
 {
     float min;
-    int i, found = 0;
+    int i, keep[MAXDOCTORS];
 
     printf("Show doctors with rating of at least (e.g. 4.5): ");
     while (scanf("%f", &min) != 1) {
@@ -220,48 +229,30 @@ void filterbyrating()
         clearinput();
     }
     clearinput();
-    printheading();
-    for (i = 0; i < doctorcount; i++) {
-        if (doctors[i].rating >= min) {
-            printdoctor(i);
-            found++;
-        }
-    }
-    if (found == 0)
-        printf("No doctor found.\n");
+    for (i = 0; i < doctorcount; i++)
+        keep[i] = doctors[i].rating >= min;
+    showmatches(keep, "No doctor found.");
 }
 
 void filterbyfee()
 {
-    int max, i, found = 0;
+    int max, i, keep[MAXDOCTORS];
 
     max = getrange("Enter your maximum budget (Rs.): ", 0, 1000000);
-    printheading();
-    for (i = 0; i < doctorcount; i++) {
-        if (doctors[i].fee <= max) {
-            printdoctor(i);
-            found++;
-        }
-    }
-    if (found == 0)
-        printf("No doctor found.\n");
+    for (i = 0; i < doctorcount; i++)
+        keep[i] = doctors[i].fee <= max;
+    showmatches(keep, "No doctor found.");
 }
 
 void filterbyday()
 {
-    int i, choice, found = 0;
+    int i, choice, keep[MAXDOCTORS];
 
     printf("1. Mon  2. Tue  3. Wed  4. Thu  5. Fri  6. Sat  7. Sun\n");
     choice = getrange("Choose day: ", 1, 7);
-    printheading();
-    for (i = 0; i < doctorcount; i++) {
-        if (doctorworks(doctors[i].days, choice - 1)) {
-            printdoctor(i);
-            found++;
-        }
-    }
-    if (found == 0)
-        printf("No doctor available on this day.\n");
+    for (i = 0; i < doctorcount; i++)
+        keep[i] = doctorworks(doctors[i].days, choice - 1);
+    showmatches(keep, "No doctor available on this day.");
 }
 
 void doctorprofile()
