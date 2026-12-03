@@ -1,9 +1,4 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 7 : ADMIN STATISTICS
- */
 
-/* how many appointments have this status (Completed, Cancelled ...) */
 int countstatus(char status[])
 {
     int i, count = 0;
@@ -14,8 +9,6 @@ int countstatus(char status[])
     return count;
 }
 
-/* how many appointments one doctor has.
- * if status is "All" it counts every appointment */
 int countfordoctor(char doctorid[], char status[])
 {
     int i, count = 0;
@@ -27,7 +20,6 @@ int countfordoctor(char doctorid[], char status[])
     return count;
 }
 
-/* how many appointments were with doctors of this specialization */
 int countforspecialization(char spec[])
 {
     int i, d, count = 0;
@@ -39,7 +31,6 @@ int countforspecialization(char spec[])
     return count;
 }
 
-/* same as countstatus but only for the appointments of today */
 int counttoday(char status[])
 {
     int i, count = 0;
@@ -51,7 +42,6 @@ int counttoday(char status[])
     return count;
 }
 
-/* numbers for today and for all appointments, plus revenue (verified payments, not cancelled) */
 void systemstatistics()
 {
     char names[4][10] = {"Pending", "Confirmed", "Completed", "Cancelled"};
@@ -75,7 +65,6 @@ void systemstatistics()
     printf("\nTotal Revenue        : Rs. %d\n", revenue);
 }
 
-/* most booked doctor, most cancelled doctor, highest rated doctor and most popular specialization */
 void detailedstatistics()
 {
     int i, count;
