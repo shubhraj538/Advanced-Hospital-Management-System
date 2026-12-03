@@ -1,12 +1,4 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 6 : HOSPITAL / ADMIN SIDE
- * Admin login: username admin, password admin123
- */
 
-/* ===================== DOCTORS ===================== */
-
-/* full doctor table for the admin */
 void adminshowdoctors()
 {
     int i;
@@ -22,7 +14,6 @@ void adminshowdoctors()
         printf("No doctors found.\n");
 }
 
-/* asks for a doctor id and gives his position (-1 if not found) */
 int askdoctor(char prompt[])
 {
     char id[10];
@@ -34,7 +25,6 @@ int askdoctor(char prompt[])
     return finddoctorindex(id);
 }
 
-/* Admin adds a doctor directly, so no verification is needed. */
 void adddoctor()
 {
     struct doctor d;
@@ -94,8 +84,6 @@ void editdoctor()
     }
 }
 
-/* The open appointments of the doctor are cancelled (paid ones refunded),
- * then the doctor is deleted. */
 void removedoctor()
 {
     char id[10];
@@ -117,7 +105,6 @@ void removedoctor()
     if (getrange("(1 = yes, 0 = no): ", 0, 1) != 1)
         return;
 
-    /* the doctor is deleted first, so the waiting list cannot give his slots to someone else */
     strcpy(id, doctors[d].id);
     for (i = d; i < doctorcount - 1; i++)
         doctors[i] = doctors[i + 1];
@@ -130,7 +117,6 @@ void removedoctor()
     printf("Doctor removed.\n");
 }
 
-/* Doctors who registered by themselves wait here. Verify moves them to the real list. */
 void verifydoctors()
 {
     char id[10];
@@ -164,7 +150,7 @@ void verifydoctors()
     if (choice == 0 || (choice == 1 && doctorcount >= MAXDOCTORS))
         return;
     if (choice == 1) {
-        doctors[doctorcount++] = pending[p];    /* move the doctor from the pending list to the real list */
+        doctors[doctorcount++] = pending[p]; 
         savedoctors();
     }
     for (i = p; i < pendingcount - 1; i++)
@@ -175,9 +161,6 @@ void verifydoctors()
                        : "Registration rejected.\n");
 }
 
-/* ===================== CATEGORIES ===================== */
-
-/* add or remove specializations (saved in categories.txt) */
 void managecategories()
 {
     char name[50];
@@ -207,7 +190,7 @@ void managecategories()
             }
             for (i = 0; i < categorycount; i++) {
                 if (findtext(categories[i], name) && findtext(name, categories[i]))
-                    bad = 2;    /* each one is inside the other, so they are the same word */
+                    bad = 2; 
             }
             if (bad == 1)
                 printf("Use letters only, with no spaces.\n");
@@ -222,7 +205,7 @@ void managecategories()
             choice = getrange("Enter number to remove (0 to go back): ", 0, categorycount);
             if (choice == 0)
                 continue;
-            bad = 0;    /* a category cannot be removed while a doctor uses it */
+            bad = 0; 
             for (i = 0; i < doctorcount; i++)
                 bad += strcmp(doctors[i].specialization, categories[choice - 1]) == 0;
             for (i = 0; i < pendingcount; i++)
@@ -240,7 +223,6 @@ void managecategories()
     }
 }
 
-/* ===================== PATIENTS AND APPOINTMENTS ===================== */
 
 void viewpatients()
 {
@@ -262,7 +244,6 @@ void viewpatients()
     printf("\nTotal patients: %d\n", patientcount);
 }
 
-/* status can be Pending, Confirmed, Completed, Cancelled or All */
 void listappointments(char status[])
 {
     int i, found = 0;
@@ -297,8 +278,6 @@ void viewcancelled()
     listappointments("Cancelled");
 }
 
-/* ===================== SCHEDULES ===================== */
-
 void manageschedules()
 {
     int i, d, choice;
@@ -320,9 +299,6 @@ void manageschedules()
     }
 }
 
-/* ===================== PAYMENTS ===================== */
-
-/* all payment records and the total revenue */
 void listpayments()
 {
     int i, revenue = 0;
@@ -339,8 +315,6 @@ void listpayments()
     }
     printf("\nTotal revenue (verified, not cancelled): Rs. %d\n", revenue);
 }
-
-/* Admin can verify or fail a pending payment by hand. */
 void changepayment()
 {
     char id[10];
@@ -373,7 +347,7 @@ void changepayment()
     if (choice == 1) {
         strcpy(appointments[a].payment, "Verified");
         strcpy(appointments[a].method, "Counter");
-        strcpy(appointments[a].transaction, "ByAdmin");     /* verified by hand, so no real transaction number */
+        strcpy(appointments[a].transaction, "ByAdmin");   
         strcpy(appointments[a].status, "Confirmed");
         saveappointments();
         printf("Payment verified. Appointment %s is now Confirmed.\n", id);
@@ -402,9 +376,6 @@ void managepayments()
     }
 }
 
-/* ===================== LOGIN AND MENU ===================== */
-
-/* 3 tries for the admin password */
 int adminlogin()
 {
     char username[30], password[50];
@@ -417,7 +388,7 @@ int adminlogin()
         clearinput();
         printf("Password: ");
         readpassword(password);
-        if (strcmp(username, "admin") == 0 && strcmp(password, "admin123") == 0) {  /* fixed admin account */
+        if (strcmp(username, "admin") == 0 && strcmp(password, "admin123") == 0) { 
             printf("\nLogin successful! Welcome Admin\n");
             return 1;
         }
