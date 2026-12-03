@@ -1,11 +1,4 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 4 : RATINGS & REVIEWS
- * After an appointment is Completed, the patient can rate the doctor (1 to 5 stars)
- * and write a review. The doctor's rating becomes the average of all his reviews.
- */
 
-/* returns 1 if this appointment already has a review */
 int alreadyreviewed(char appointmentid[])
 {
     int i;
@@ -16,7 +9,6 @@ int alreadyreviewed(char appointmentid[])
     return 0;
 }
 
-/* prints something like ***-- for 3 stars */
 void printstars(int stars)
 {
     int i;
@@ -24,7 +16,6 @@ void printstars(int stars)
         printf("%c", i <= stars ? '*' : '-');
 }
 
-/* new rating = average of all the stars this doctor got */
 void updaterating(char doctorid[])
 {
     int i, d, total = 0, count = 0;
@@ -78,7 +69,7 @@ void rateadoctor(int patientid)
         printf("Appointment not found.\n");
         return;
     }
-    if (strcmp(appointments[i].status, "Completed") != 0) {     /* only completed appointments can be reviewed */
+    if (strcmp(appointments[i].status, "Completed") != 0) { 
         printf("You can only review a completed appointment.\n");
         return;
     }
@@ -104,7 +95,6 @@ void rateadoctor(int patientid)
     updaterating(appointments[i].doctorid);
 }
 
-/* patient side: pick a doctor and read his reviews */
 void viewreviews()
 {
     char id[10];
