@@ -1,9 +1,3 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 8 : PATIENT RECORDS
- */
-
-/* patient ID, name, age, gender, contact and some totals */
 void viewrecord(int p)
 {
     char gender[3][8] = {"Male", "Female", "Other"};
@@ -28,8 +22,6 @@ void viewrecord(int p)
     printf("Cancelled          : %d\nTotal paid         : Rs. %d\n", cancelled, spent);
 }
 
-/* date, doctor, specialization, status and fee of the appointments of one patient.
- * pastonly = 1 shows only the past ones (completed, cancelled or the date is over) */
 void viewhistory(int patientid, int pastonly)
 {
     int i, d, found = 0;

@@ -1,13 +1,3 @@
-/*
- * HIMS - Hospital Information Management System
- * HELPER FUNCTIONS USED EVERYWHERE
- * input, dates, reading/saving the text files, and a few shared checks
- */
-
-/* ===================== INPUT HELPERS ===================== */
-
-/* Throws away everything left on the line (up to Enter).
- * scanf leaves the Enter key behind, which would mess up the next input. */
 void clearinput()
 {
     int c = getchar();
@@ -15,7 +5,6 @@ void clearinput()
         c = getchar();
 }
 
-/* Reads a number. If the user types letters, it asks again. */
 int getnumber()
 {
     int n;
@@ -29,7 +18,6 @@ int getnumber()
     return n;
 }
 
-/* Shows the prompt and keeps asking until the number is between min and max */
 int getrange(char prompt[], int min, int max)
 {
     int n;
@@ -44,7 +32,6 @@ int getrange(char prompt[], int min, int max)
     return n;
 }
 
-/* Reads a full line like "Ali Khan" (scanf stops at spaces, fgets does not). */
 void getline_text(char text[], int size)
 {
     int len;
@@ -59,8 +46,6 @@ void getline_text(char text[], int size)
         clearinput();
 }
 
-/* Same as above but reads from a file. A name is always the last thing
- * on a line in our files because it can have spaces. */
 void readname(FILE *fp, char text[], int size)
 {
     int len;
@@ -73,7 +58,6 @@ void readname(FILE *fp, char text[], int size)
         text[len - 1] = '\0';
 }
 
-/* makes the text capital so d1 and D1 both work */
 void touppercase(char text[])
 {
     int i;
@@ -81,7 +65,6 @@ void touppercase(char text[])
         text[i] = toupper(text[i]);
 }
 
-/* keeps asking until the user types something */
 void getname(char prompt[], char text[], int size)
 {
     do {
@@ -90,7 +73,6 @@ void getname(char prompt[], char text[], int size)
     } while (text[0] == '\0' && !feof(stdin));
 }
 
-/* for qualification or hospital: spaces become _ because the files are read word by word */
 void getnospace(char prompt[], char text[], int size)
 {
     int i;
@@ -101,7 +83,6 @@ void getnospace(char prompt[], char text[], int size)
     }
 }
 
-/* Reads a password. On Windows it shows * instead of the letters. */
 void readpassword(char pass[])
 {
 #ifdef _WIN32
@@ -126,7 +107,6 @@ void readpassword(char pass[])
 #endif
 }
 
-/* password must be 4 to 10 characters */
 void getpassword(char pass[])
 {
     char temp[50];
@@ -142,9 +122,6 @@ void getpassword(char pass[])
     strcpy(pass, temp);
 }
 
-/* ===================== DATES AND TIME SLOTS ===================== */
-
-/* how many days this month has (February is 29 in a leap year) */
 int daysinmonth(int m, int y)
 {
     int days[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
@@ -153,8 +130,6 @@ int daysinmonth(int m, int y)
     return days[m - 1];
 }
 
-/* Checks a date like 25-11-2026 and gives back 20261125 (0 if the date is wrong).
- * A number like this is easy to compare (bigger number = later date). */
 int datenumber(char date[])
 {
     int i, d, m, y;
@@ -171,7 +146,6 @@ int datenumber(char date[])
     return y * 10000 + m * 100 + d;
 }
 
-/* date number of today + daysahead (1 = tomorrow), taken from the computer clock */
 int daynumber(int daysahead)
 {
     time_t t = time(NULL) + daysahead * 86400;
@@ -184,7 +158,6 @@ int todaynumber()
     return daynumber(0);
 }
 
-/* day of the week for a date number: 0 = Monday ... 6 = Sunday */
 int weekday(int datenum)
 {
     int t[12] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
@@ -197,14 +170,11 @@ int weekday(int datenum)
     return (w + 6) % 7;
 }
 
-/* 1 if the doctor works on this day (d = 0 for Monday ... 6 for Sunday) */
 int doctorworks(char days[], int d)
 {
     return strstr(days, shortdays[d]) != NULL;
 }
 
-/* Splits a timing like 09:00-17:00 into slotstart and slotend (in minutes).
- * Returns 0 if the timing is not readable. */
 int readtiming(char timing[])
 {
     int h1, m1, h2, m2;
@@ -216,7 +186,6 @@ int readtiming(char timing[])
     return slotstart < slotend && slotend <= 24 * 60;
 }
 
-/* minutes -> text like 10:30AM (this is how a slot time is saved in the file) */
 void timetext(int minutes, char out[])
 {
     int h = minutes / 60 % 12;
@@ -225,10 +194,6 @@ void timetext(int minutes, char out[])
     sprintf(out, "%02d:%02d%s", h, minutes % 60, minutes / 60 >= 12 ? "PM" : "AM");
 }
 
-/* ===================== FILES ===================== */
-
-/* doctors.txt line:  id specialization experience qualification hospital fee rating days timing password name
- * The same two functions are used for doctors.txt and pendingdoctors.txt */
 int readdoctors(char file[], struct doctor list[], int max)
 {
     FILE *fp = fopen(file, "r");
@@ -267,7 +232,6 @@ void savedoctors()  { writedoctors("doctors.txt", doctors, doctorcount); }
 void loadpending()  { pendingcount = readdoctors("pendingdoctors.txt", pending, MAXPENDING); }
 void savepending()  { writedoctors("pendingdoctors.txt", pending, pendingcount); }
 
-/* patients.txt line:  id password age gender phone name */
 void loadpatients()
 {
     FILE *fp = fopen("patients.txt", "r");
@@ -298,8 +262,6 @@ void savepatients()
     fclose(fp);
 }
 
-/* appointments.txt line:
- * id patientID doctorID fee date time status payment method transaction doctorName */
 void loadappointments()
 {
     FILE *fp = fopen("appointments.txt", "r");
@@ -335,7 +297,6 @@ void saveappointments()
     fclose(fp);
 }
 
-/* reviews.txt line:  appointmentID doctorID patientID stars text */
 void loadreviews()
 {
     FILE *fp = fopen("reviews.txt", "r");
@@ -365,7 +326,6 @@ void savereviews()
     fclose(fp);
 }
 
-/* waitlist.txt line:  patientID doctorID date time  (top line = first in the queue) */
 void loadwaitlist()
 {
     FILE *fp = fopen("waitlist.txt", "r");
@@ -405,8 +365,6 @@ void savecategories()
     fclose(fp);
 }
 
-/* categories.txt = the list of specializations. If the file is missing
- * we make it with the default list. */
 void loadcategories()
 {
     FILE *fp = fopen("categories.txt", "r");
@@ -428,7 +386,6 @@ void loadcategories()
     fclose(fp);
 }
 
-/* reads every text file when the program starts */
 void loadall()
 {
     loadpatients();
@@ -440,9 +397,6 @@ void loadall()
     loadcategories();
 }
 
-/* ===================== SHARED CHECKS ===================== */
-
-/* position of the doctor in the array, or -1 if not found */
 int finddoctorindex(char id[])
 {
     int i;
@@ -453,7 +407,6 @@ int finddoctorindex(char id[])
     return -1;
 }
 
-/* position of the patient in the array, or -1 if not found */
 int findpatientindex(int id)
 {
     int i;
@@ -464,7 +417,6 @@ int findpatientindex(int id)
     return -1;
 }
 
-/* makes the next id like D11 (biggest number + 1, pending doctors count too) */
 void newdoctorid(char id[])
 {
     int i, n, max = 0;
@@ -479,7 +431,6 @@ void newdoctorid(char id[])
     sprintf(id, "D%d", max + 1);
 }
 
-/* next id like A5 (biggest number + 1) */
 void newappointmentid(char id[])
 {
     int i, n, max = 0;
@@ -490,7 +441,6 @@ void newappointmentid(char id[])
     sprintf(id, "A%d", max + 1);
 }
 
-/* stops the same doctor from being added twice */
 int doctornameexists(char name[])
 {
     int i;
@@ -505,7 +455,6 @@ int doctornameexists(char name[])
     return 0;
 }
 
-/* 1 if word is somewhere inside text, capital letters do not matter (used in doctor search) */
 int findtext(char text[], char word[])
 {
     char a[100], b[100];
@@ -521,17 +470,12 @@ int findtext(char text[], char word[])
     return strstr(a, b) != NULL;
 }
 
-/* Money counts as revenue only if the payment is verified and the appointment
- * was not cancelled (a cancelled paid appointment is refunded). */
 int isrevenue(int i)
 {
     return strcmp(appointments[i].payment, "Verified") == 0 &&
            strcmp(appointments[i].status, "Cancelled") != 0;
 }
 
-/* returns 1 if someone already has this doctor at this date and time
- * (cancelled ones don't count, so the slot becomes free again).
- * ignore = position of an appointment to skip (used when rescheduling), or -1 */
 int slotbooked(char doctorid[], char date[], char slot[], int ignore)
 {
     int i;
@@ -545,7 +489,6 @@ int slotbooked(char doctorid[], char date[], char slot[], int ignore)
     return 0;
 }
 
-/* returns 1 if this patient already has another appointment at the same time */
 int patientbusy(int patientid, char date[], char slot[], int ignore)
 {
     int i;
@@ -559,8 +502,6 @@ int patientbusy(int patientid, char date[], char slot[], int ignore)
     return 0;
 }
 
-/* Appointments that were never paid and whose date is already over
- * get cancelled automatically (payment becomes Failed). */
 void cancelexpired()
 {
     int i, changed = 0;
@@ -576,9 +517,6 @@ void cancelexpired()
         saveappointments();
 }
 
-/* ===================== DOCTOR DETAILS ===================== */
-
-/* shows the specializations and the user picks one, returns 0 if there are none */
 int pickcategory(char spec[])
 {
     int i;
@@ -592,8 +530,6 @@ int pickcategory(char spec[])
     return 1;
 }
 
-/* Asks yes/no for every day and makes a text like Mon,Wed,Fri.
- * Returns 0 if no day was chosen. */
 int pickdays(char days[])
 {
     char text[30] = "", prompt[40];
@@ -616,7 +552,6 @@ int pickdays(char days[])
     return 1;
 }
 
-/* Doctor works from a start hour to an end hour, slots are 30 minutes each. */
 void picktiming(char timing[])
 {
     int start, end;
@@ -629,7 +564,6 @@ void picktiming(char timing[])
     sprintf(timing, "%02d:00-%02d:00", start, end);
 }
 
-/* when a doctor changes his name, his old appointments must show the new name too */
 void updatedoctorname(int d, char newname[])
 {
     int i;

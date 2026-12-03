@@ -1,12 +1,3 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 2 : APPOINTMENT SYSTEM
- * Doctor -> Date -> Available slot -> Confirm. The status starts as Pending
- * and becomes Confirmed when the payment is verified.
- */
-
-/* Asks for a date like 25-11-2026. Gives the date number,
- * or 0 if the user wants to go back. */
 int askdate(char date[])
 {
     int num;
@@ -29,9 +20,6 @@ int askdate(char date[])
     }
 }
 
-/* Shows all slots of the doctor on that date (Booked / Available) and lets the patient pick one.
- * ignore = the appointment that is being rescheduled, its own old slot counts as free.
- * Returns 0 = went back, 1 = a free slot was chosen, 2 = a booked slot was chosen. */
 int chooseslot(int d, char date[], int ignore, char chosen[])
 {
     char slots[48][10], text[100];
@@ -41,7 +29,7 @@ int chooseslot(int d, char date[], int ignore, char chosen[])
         printf("This doctor's timing is not set properly.\n");
         return 0;
     }
-    count = (slotend - slotstart) / 30;     /* every slot is 30 minutes */
+    count = (slotend - slotstart) / 30;     
     if (count > 48)
         count = 48;
 
@@ -116,7 +104,7 @@ void bookappointment(int p)
     appointments[a].fee = doctors[d].fee;
     strcpy(appointments[a].date, date);
     strcpy(appointments[a].time, slot);
-    strcpy(appointments[a].status, "Pending");      /* Pending until the payment is verified */
+    strcpy(appointments[a].status, "Pending");      
     strcpy(appointments[a].payment, "Pending");
     strcpy(appointments[a].method, "None");
     strcpy(appointments[a].transaction, "None");
@@ -129,7 +117,6 @@ void bookappointment(int p)
     printf("Status         : Pending\n\nPay from the payment menu to confirm it.\n");
 }
 
-/* upcoming = still active (Pending or Confirmed) and the date is not over */
 int isupcoming(int i)
 {
     return (strcmp(appointments[i].status, "Pending") == 0 ||
@@ -137,7 +124,6 @@ int isupcoming(int i)
            datenumber(appointments[i].date) >= todaynumber();
 }
 
-/* shows the upcoming appointments of one patient, returns how many */
 int showupcoming(int patientid)
 {
     int i, found = 0;
@@ -159,7 +145,6 @@ int showupcoming(int patientid)
     return found;
 }
 
-/* position of this patient's appointment with this id, or -1 */
 int findappointment(char id[], int patientid)
 {
     int i;
@@ -170,7 +155,6 @@ int findappointment(char id[], int patientid)
     return -1;
 }
 
-/* patient cancels his own appointment */
 void patientcancel(int patientid)
 {
     char id[10];
@@ -189,12 +173,11 @@ void patientcancel(int patientid)
         return;
     }
     if (getrange("Are you sure? (1 = yes, 0 = no): ", 0, 1) == 1) {
-        cancelrecord(a);        /* refund and waiting list are handled inside cancelrecord */
+        cancelrecord(a);        
         printf("Appointment %s has been cancelled.\n", appointments[a].id);
     }
 }
 
-/* Same doctor, new date and slot. The appointment id, status and payment stay the same. */
 void rescheduleappointment(int patientid)
 {
     char id[10], date[15], slot[10];
@@ -227,7 +210,7 @@ void rescheduleappointment(int patientid)
         printf("%s is not available on %s.\n", doctors[d].name, fulldays[weekday(datenum)]);
         return;
     }
-    if (chooseslot(d, date, a, slot) != 1)      /* a is sent so the old slot counts as free */
+    if (chooseslot(d, date, a, slot) != 1)      
         return;
     if (patientbusy(patientid, date, slot, a)) {
         printf("You already have another appointment on %s at %s.\n", date, slot);

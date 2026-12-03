@@ -1,11 +1,3 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 11 : WAITING LIST
- * If every slot is booked the patient can join the waiting list of a slot.
- * When that slot is cancelled, the first person in the queue gets it.
- */
-
-/* place of entry w in the queue of its slot (1 = first) */
 int position(int w)
 {
     int i, pos = 1;
@@ -18,7 +10,6 @@ int position(int w)
     return pos;
 }
 
-/* deletes entry w and moves the rest one step up */
 void removewait(int w)
 {
     int i;
@@ -27,9 +18,6 @@ void removewait(int w)
     waitcount--;
 }
 
-/* Goes through the waiting list from the top. If the slot someone waits for
- * is free now, he gets a Pending appointment and leaves the list.
- * This is called after every cancellation and when the program starts. */
 void checkwaitlist()
 {
     int i = 0, d, a, changed = 0;
@@ -67,8 +55,6 @@ void checkwaitlist()
     }
 }
 
-/* One place to cancel an appointment, so every part does it the same way.
- * A paid appointment is refunded, and the free slot goes to the waiting list. */
 void cancelrecord(int a)
 {
     strcpy(appointments[a].status, "Cancelled");
@@ -78,7 +64,6 @@ void cancelrecord(int a)
     checkwaitlist();
 }
 
-/* Patient joins the queue of a slot that is already booked. */
 void joinwaitlist(int patientid, char doctorid[], char date[], char slot[])
 {
     int i;
@@ -107,7 +92,6 @@ void joinwaitlist(int patientid, char doctorid[], char date[], char slot[])
     printf("You joined the waiting list. Your position: %d\n", position(waitcount - 1));
 }
 
-/* shows everybody who is waiting for one doctor, with names */
 void doctorwaitlist()
 {
     char id[10];

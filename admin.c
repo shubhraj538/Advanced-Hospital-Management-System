@@ -1,4 +1,3 @@
-
 void adminshowdoctors()
 {
     int i;
@@ -223,7 +222,6 @@ void managecategories()
     }
 }
 
-
 void viewpatients()
 {
     char gender[3][8] = {"Male", "Female", "Other"};
@@ -388,7 +386,7 @@ int adminlogin()
         clearinput();
         printf("Password: ");
         readpassword(password);
-        if (strcmp(username, "admin") == 0 && strcmp(password, "admin123") == 0) { 
+        if (strcmp(username, "admin") == 0 && strcmp(password, "admin123") == 0) {
             printf("\nLogin successful! Welcome Admin\n");
             return 1;
         }

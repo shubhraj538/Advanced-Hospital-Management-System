@@ -3,7 +3,7 @@
 #include <ctype.h>
 #include <time.h>
 #ifdef _WIN32
-#include <conio.h> //yeh kiya hai bhai
+#include <conio.h> 
 #endif
 
 #define MAXPATIENTS 500

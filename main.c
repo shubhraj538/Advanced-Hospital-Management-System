@@ -1,12 +1,5 @@
-/*
- * HIMS - Hospital Information Management System
- * MAIN MENU + PATIENT DASHBOARD
- * The program starts here. Compile only this file:  gcc main.c -o hims
- */
-
 #include "HIMS.h"
 
-/* everything a patient can do after login */
 void patientdashboard(int p)
 {
     int choice;
@@ -48,9 +41,9 @@ int main()
 {
     int choice, i;
 
-    loadall();              /* read all the text files */
-    cancelexpired();        /* cancel old appointments that were never paid */
-    checkwaitlist();        /* give free slots to people on the waiting list */
+    loadall();              
+    cancelexpired();        
+    checkwaitlist();        
 
     while (1) {
         printf("\n===== HOSPITAL INFORMATION MANAGEMENT SYSTEM =====\n");

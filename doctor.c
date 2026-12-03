@@ -1,14 +1,3 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 5 : DOCTOR SIDE
- * The payment of the patient confirms the appointment, so the doctor
- * can view his appointments, reject (cancel) one, and mark it as completed.
- */
-
-/* ===================== ACCOUNT ===================== */
-
-/* asks for all the details of a new doctor (used by the registration and by the admin).
- * d.id stays empty if it did not work. */
 struct doctor getdoctordetails()
 {
     struct doctor d;
@@ -34,7 +23,6 @@ struct doctor getdoctordetails()
     return d;
 }
 
-/* A new doctor goes to the pending list. The admin has to verify him before he can login. */
 void registerdoctor()
 {
     struct doctor d;
@@ -53,7 +41,6 @@ void registerdoctor()
     printf("You can login after the admin verifies your account.\n");
 }
 
-/* returns the doctor's position in the array, or -1 if login failed */
 int logindoctor()
 {
     char id[10], pass[50];
@@ -72,7 +59,7 @@ int logindoctor()
         printf("\nLogin successful! Welcome %s\n", doctors[i].name);
         return i;
     }
-    for (i = 0; i < pendingcount; i++) {    /* maybe he registered but is still waiting */
+    for (i = 0; i < pendingcount; i++) {    
         if (strcmp(pending[i].id, id) == 0 && strcmp(pending[i].password, pass) == 0) {
             printf("Your registration is still waiting for admin verification.\n");
             return -1;
@@ -81,8 +68,6 @@ int logindoctor()
     printf("Wrong ID or password.\n");
     return -1;
 }
-
-/* ===================== PROFILE ===================== */
 
 void doctorviewprofile(int d)
 {
@@ -133,7 +118,6 @@ void setspecialization(int d)
     }
 }
 
-/* the new fee is used for new bookings only */
 void setfee(int d)
 {
     printf("\nCurrent fee: Rs. %d\n", doctors[d].fee);
@@ -159,17 +143,12 @@ void settiming(int d)
     printf("Time slots updated.\n");
 }
 
-/* ===================== APPOINTMENTS ===================== */
-
-/* open = Pending or Confirmed */
 int isopen(int i)
 {
     return strcmp(appointments[i].status, "Pending") == 0 ||
            strcmp(appointments[i].status, "Confirmed") == 0;
 }
 
-/* filter for the doctor's appointment list:
- * 0 = all, 1 = can be cancelled (open), 2 = can be completed (paid and the date has come) */
 int inmode(int i, int mode)
 {
     if (mode == 0)
@@ -180,7 +159,6 @@ int inmode(int i, int mode)
            datenumber(appointments[i].date) <= todaynumber();
 }
 
-/* shows this doctor's appointments that match the mode, returns how many */
 int showlist(int d, int mode)
 {
     int i, p, found = 0;
@@ -203,7 +181,6 @@ int showlist(int d, int mode)
     return found;
 }
 
-/* shows the list and lets the doctor type an appointment id. Gives its position, or -1. */
 int pickappointment(int d, int mode, char action[])
 {
     char id[10];
@@ -230,7 +207,6 @@ void viewappointments(int d)
     showlist(d, 0);
 }
 
-/* the doctor rejects (cancels) an appointment, a paid one is refunded */
 void cancelappointment(int d)
 {
     int a;
@@ -243,7 +219,6 @@ void cancelappointment(int d)
     }
 }
 
-/* only paid appointments whose date has come can be completed */
 void markcompleted(int d)
 {
     int a;
@@ -251,13 +226,12 @@ void markcompleted(int d)
     printf("\n========== MARK AS COMPLETED ==========");
     a = pickappointment(d, 2, "mark as completed");
     if (a != -1) {
-        strcpy(appointments[a].status, "Completed");    /* now the patient can rate the doctor */
+        strcpy(appointments[a].status, "Completed");    
         saveappointments();
         printf("Appointment %s is completed. The patient can now rate you.\n", appointments[a].id);
     }
 }
 
-/* shows one patient's appointments with this doctor only */
 void patienthistory(int d)
 {
     int i, p, found = 0;
@@ -285,8 +259,6 @@ void patienthistory(int d)
     if (found == 0)
         printf("This patient has no appointments with you.\n");
 }
-
-/* ===================== REVIEWS AND MENU ===================== */
 
 void doctorreviews(int d)
 {
