@@ -1,12 +1,4 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 3 : PAYMENT SYSTEM (simulated, no real bank)
- * Flow:  Payment -> Verification -> Confirm Appointment
- * Payment status: Pending / Verified / Failed
- * If the payment fails 3 times, the appointment is cancelled automatically.
- */
 
-/* A dummy transaction number is "valid" if it has exactly 8 digits */
 int isvalidtransaction(char t[])
 {
     int i;
@@ -19,7 +11,6 @@ int isvalidtransaction(char t[])
     return 1;
 }
 
-/* returns 1 if this transaction number was already used before */
 int transactionused(char t[])
 {
     int i;
@@ -30,7 +21,6 @@ int transactionused(char t[])
     return 0;
 }
 
-/* shows all appointments of one patient, returns how many were found */
 int showmyappointments(int patientid)
 {
     int i, found = 0;
@@ -51,8 +41,6 @@ int showmyappointments(int patientid)
         printf("You have no appointments.\n");
     return found;
 }
-
-/* Payment -> verification -> appointment Confirmed. The patient gets 3 tries. */
 void makepayment(int patientid)
 {
     char id[10], t[20];
