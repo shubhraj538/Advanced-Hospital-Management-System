@@ -97,18 +97,7 @@ void bookappointment(int p)
         return;
     }
 
-    a = appointmentcount++;
-    newappointmentid(appointments[a].id);
-    appointments[a].patientid = patients[p].id;
-    strcpy(appointments[a].doctorid, doctors[d].id);
-    appointments[a].fee = doctors[d].fee;
-    strcpy(appointments[a].date, date);
-    strcpy(appointments[a].time, slot);
-    strcpy(appointments[a].status, "Pending");      
-    strcpy(appointments[a].payment, "Pending");
-    strcpy(appointments[a].method, "None");
-    strcpy(appointments[a].transaction, "None");
-    strcpy(appointments[a].doctorname, doctors[d].name);
+    a = addpending(patients[p].id, d, date, slot);
     saveappointments();
 
     printf("\n========== APPOINTMENT BOOKED ==========\n");

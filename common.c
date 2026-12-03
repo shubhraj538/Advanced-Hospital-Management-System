@@ -441,6 +441,24 @@ void newappointmentid(char id[])
     sprintf(id, "A%d", max + 1);
 }
 
+int addpending(int patientid, int d, char date[], char slot[])
+{
+    int a = appointmentcount++;
+
+    newappointmentid(appointments[a].id);
+    appointments[a].patientid = patientid;
+    strcpy(appointments[a].doctorid, doctors[d].id);
+    appointments[a].fee = doctors[d].fee;
+    strcpy(appointments[a].date, date);
+    strcpy(appointments[a].time, slot);
+    strcpy(appointments[a].status, "Pending");
+    strcpy(appointments[a].payment, "Pending");
+    strcpy(appointments[a].method, "None");
+    strcpy(appointments[a].transaction, "None");
+    strcpy(appointments[a].doctorname, doctors[d].name);
+    return a;
+}
+
 int doctornameexists(char name[])
 {
     int i;

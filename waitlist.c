@@ -20,7 +20,7 @@ void removewait(int w)
 
 void checkwaitlist()
 {
-    int i = 0, d, a, changed = 0;
+    int i = 0, d, changed = 0;
 
     while (i < waitcount) {
         if (datenumber(waitlist[i].date) < todaynumber()) {
@@ -30,18 +30,7 @@ void checkwaitlist()
             d = finddoctorindex(waitlist[i].doctorid);
             if (d != -1 && appointmentcount < MAXAPPOINTMENTS &&
                 !patientbusy(waitlist[i].patientid, waitlist[i].date, waitlist[i].time, -1)) {
-                a = appointmentcount++;
-                newappointmentid(appointments[a].id);
-                appointments[a].patientid = waitlist[i].patientid;
-                strcpy(appointments[a].doctorid, doctors[d].id);
-                appointments[a].fee = doctors[d].fee;
-                strcpy(appointments[a].date, waitlist[i].date);
-                strcpy(appointments[a].time, waitlist[i].time);
-                strcpy(appointments[a].status, "Pending");
-                strcpy(appointments[a].payment, "Pending");
-                strcpy(appointments[a].method, "None");
-                strcpy(appointments[a].transaction, "None");
-                strcpy(appointments[a].doctorname, doctors[d].name);
+                addpending(waitlist[i].patientid, d, waitlist[i].date, waitlist[i].time);
             }
             removewait(i);
             changed = 1;
