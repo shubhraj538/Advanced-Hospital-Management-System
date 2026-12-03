@@ -1,12 +1,6 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 12 : REPORTS (monthly appointments, revenue, patient registration)
- */
-
 char monthnames[12][10] = {"January", "February", "March", "April", "May", "June",
                            "July", "August", "September", "October", "November", "December"};
 
-/* month (which = 1) or year (which = 2) of a date like 25-11-2026 */
 int datepart(char date[], int which)
 {
     int d, m, y;
@@ -15,7 +9,6 @@ int datepart(char date[], int which)
     return which == 1 ? m : y;
 }
 
-/* how many appointments of this month have this status */
 int countstatusmonth(char status[], int month, int year)
 {
     int i, count = 0;
@@ -58,10 +51,9 @@ void monthlyreport()
     }
 }
 
-/* month by month revenue of one year, and the revenue of each doctor */
 void revenuereport()
 {
-    int revenue[12] = {0};      /* one place for every month */
+    int revenue[12] = {0};      
     int i, j, year, m, total = 0, sum;
 
     year = getrange("\nEnter year (e.g. 2026): ", 2000, 2100);
@@ -88,7 +80,6 @@ void revenuereport()
     }
 }
 
-/* We do not save the registration date, so this report counts by gender and age group. */
 void patientreport()
 {
     int i, gender[3] = {0, 0, 0}, age[4] = {0, 0, 0, 0};

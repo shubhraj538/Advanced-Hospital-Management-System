@@ -1,4 +1,3 @@
-
 int countstatus(char status[])
 {
     int i, count = 0;

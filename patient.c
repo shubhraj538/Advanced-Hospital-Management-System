@@ -1,11 +1,3 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 1 : PATIENT SIDE (Account + Find a doctor + Doctor profile)
- */
-
-/* ===================== ACCOUNT ===================== */
-
-/* phone must be 11 digits, e.g. 03001234567 */
 int isvalidphone(char phone[])
 {
     int i;
@@ -18,8 +10,6 @@ int isvalidphone(char phone[])
     return 1;
 }
 
-/* returns 1 if another patient already has this phone
- * (skip = this patient's own position, so his own number is not counted) */
 int phoneexists(char phone[], int skip)
 {
     int i;
@@ -30,7 +20,6 @@ int phoneexists(char phone[], int skip)
     return 0;
 }
 
-/* keeps asking until the phone is valid and not used by someone else */
 void getphone(char phone[], int skip)
 {
     while (1) {
@@ -63,14 +52,13 @@ void registerpatient()
     getphone(p.phone, -1);
     getpassword(p.password);
 
-    p.id = 1001 + patientcount;     /* ids are 1001, 1002, 1003 ... */
+    p.id = 1001 + patientcount;     
     patients[patientcount++] = p;
     savepatients();
     printf("\nRegistered successfully! Welcome %s\n", p.name);
     printf("Your Patient ID is %d (you need it to login)\n", p.id);
 }
 
-/* returns the patient's position in the array, or -1 if login failed */
 int loginpatient()
 {
     int id, i;
@@ -157,8 +145,6 @@ void accountmenu(int i)
     }
 }
 
-/* ===================== FIND A DOCTOR ===================== */
-
 void printheading()
 {
     printf("\n%-4s %-18s %-14s %-8s %-6s %s\n",
@@ -173,7 +159,6 @@ void printdoctor(int i)
            doctors[i].fee, doctors[i].rating, doctors[i].days);
 }
 
-/* the filters below all do the same: print the doctors that match and say if none did */
 void showalldoctors()
 {
     int i;
@@ -182,7 +167,6 @@ void showalldoctors()
         printdoctor(i);
 }
 
-/* part of the name is enough, capital letters don't matter */
 void searchbyname()
 {
     char name[50];
@@ -201,7 +185,6 @@ void searchbyname()
         printf("No doctor found.\n");
 }
 
-/* the list comes from categories.txt, so when the admin adds one it shows here too */
 void filterbyspecialization()
 {
     int i, choice, found = 0;
@@ -224,7 +207,6 @@ void filterbyspecialization()
         printf("No doctor found.\n");
 }
 
-/* doctors with this rating or more */
 void filterbyrating()
 {
     float min;
@@ -249,7 +231,6 @@ void filterbyrating()
         printf("No doctor found.\n");
 }
 
-/* doctors whose fee is not more than the patient's budget */
 void filterbyfee()
 {
     int max, i, found = 0;
@@ -266,7 +247,6 @@ void filterbyfee()
         printf("No doctor found.\n");
 }
 
-/* availability = doctors who work on the chosen day */
 void filterbyday()
 {
     int i, choice, found = 0;

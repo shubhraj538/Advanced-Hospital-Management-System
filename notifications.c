@@ -1,10 +1,3 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 10 : NOTIFICATION SYSTEM
- * Nothing extra is saved. The notifications are made from the appointments.
- */
-
-/* prints one notification inside lines */
 void shownotification(char title[], char text[], char id[])
 {
     printf("\n--------------------------------------\n");
@@ -14,7 +7,6 @@ void shownotification(char title[], char text[], char id[])
     printf("--------------------------------------\n");
 }
 
-/* payment verified, appointment confirmed, reminder (today or tomorrow), cancelled */
 void mynotifications(int patientid)
 {
     char text[200];

@@ -1,9 +1,3 @@
-/*
- * HIMS - Hospital Information Management System
- * PART 9 : DIGITAL RECEIPT
- */
-
-/* A receipt is only for appointments with a verified payment (Confirmed or Completed). */
 int ispaid(int i)
 {
     return strcmp(appointments[i].payment, "Verified") == 0 &&
@@ -11,7 +5,6 @@ int ispaid(int i)
             strcmp(appointments[i].status, "Completed") == 0);
 }
 
-/* lists the paid appointments of one patient, returns how many */
 int showpaid(int patientid)
 {
     int i, found = 0;
@@ -44,7 +37,7 @@ void printreceipt(int a, int p)
     strcpy(payment, appointments[a].payment);
     touppercase(status);
     touppercase(payment);
-    sscanf(appointments[a].date, "%d-%d-%d", &d, &m, &y);     /* 25-11-2026 becomes 25 Nov 2026 */
+    sscanf(appointments[a].date, "%d-%d-%d", &d, &m, &y);     
 
     printf("\n================================\n");
     printf("       APPOINTMENT RECEIPT\n");

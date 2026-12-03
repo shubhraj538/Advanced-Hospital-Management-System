@@ -1,4 +1,3 @@
-
 int alreadyreviewed(char appointmentid[])
 {
     int i;

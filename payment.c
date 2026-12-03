@@ -1,4 +1,3 @@
-
 int isvalidtransaction(char t[])
 {
     int i;
@@ -72,7 +71,7 @@ void makepayment(int patientid)
     printf("\nPayment method:\n1. JazzCash\n2. EasyPaisa\n3. Bank transfer\n4. Card\n");
     strcpy(appointments[i].method, methods[getrange("Choose: ", 1, 4) - 1]);
 
-    for (attempt = 1; attempt <= 3; attempt++) {    /* 3 tries, after that the appointment is cancelled */
+    for (attempt = 1; attempt <= 3; attempt++) {    
         printf("\nEnter transaction/reference number (8 digits): ");
         scanf("%19s", t);
         clearinput();
