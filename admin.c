@@ -333,11 +333,12 @@ void changepayment()
     scanf("%9s", id);
     clearinput();
     touppercase(id);
+    a = -1;
     for (i = 0; i < appointmentcount; i++) {
         if (strcmp(appointments[i].id, id) == 0 && strcmp(appointments[i].status, "Pending") == 0)
             a = i;
     }
-    if (strcmp(appointments[a].id, id) != 0) {
+    if (a == -1) {
         printf("Appointment not found in the list.\n");
         return;
     }
